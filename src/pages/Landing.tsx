@@ -60,9 +60,9 @@ const features = [
 ];
 
 const stats = [
-  { label: "Categories", value: "5+" },
-  { label: "Students", value: "1000+" },
-  { label: "Posts Daily", value: "50+" },
+  { label: "Categories", value: "7" },
+  { label: "To Join", value: "Free" },
+  { label: "Search & Filter", value: "Easy" },
 ];
 
 export default function Landing() {
