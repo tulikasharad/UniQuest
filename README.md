@@ -16,7 +16,7 @@ The platform helps students discover and share opportunities such as internships
 - Like/unlike posts
 - Search posts by title and description
 - Filter posts by category
-- Deadline support for posts
+- Deadline field in the API (not in the form yet)
 - User ownership and permission control
 - Form validation
 - Loading states
@@ -32,7 +32,6 @@ The platform helps students discover and share opportunities such as internships
 - TypeScript
 - Vite
 - React Router
-- Axios
 - Tailwind CSS
 - Lucide React
 
@@ -48,6 +47,49 @@ The platform helps students discover and share opportunities such as internships
 
 ### Database
 - MongoDB Atlas
+
+## Getting Started
+
+### Prerequisites
+
+- Node.js 22.12 or newer
+- MongoDB running locally, or a MongoDB Atlas connection string
+
+### 1. Clone and install
+
+```bash
+git clone https://github.com/tulikasharad/UniQuest.git
+cd UniQuest
+npm install
+cd server
+npm install
+```
+
+### 2. Add your settings
+
+Inside the `server` folder, copy the example file:
+
+```bash
+cp env.example.txt .env
+```
+
+Then open `.env` and set your own `JWT_SECRET`. Keep `PORT=5001`, because the frontend uses that port.
+
+### 3. Start the backend
+
+```bash
+npm start
+```
+
+### 4. Start the frontend
+
+In a second terminal, from the main `UniQuest` folder:
+
+```bash
+npm run dev
+```
+
+Open http://localhost:5173
 
 ## Project Structure
 

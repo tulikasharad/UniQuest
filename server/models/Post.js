@@ -15,13 +15,13 @@ const postSchema = new mongoose.Schema({
     type: String,
     required: true,
     enum: [
-      "internships",
+      "event",
+      "internship",
       "hackathon",
-      "events",
-      "academics",
-      "clubs",
-      "projects",
-      "general"
+      "academic",
+      "club",
+      "project",
+      "other"
     ]
   },
   deadline: {

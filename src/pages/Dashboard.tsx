@@ -363,7 +363,7 @@ export default function Dashboard() {
                 placeholder="Search notices..."
                 value={search}
                 onChange={(e) => setSearch(e.target.value)}
-                className="clay-input pl-10 pr-4 py-2.5 text-sm"
+                className="clay-input !pl-10 pr-4 py-2.5 text-sm"
               />
               {search && (
                 <button

@@ -1,10 +1,25 @@
 const express = require("express");
+const jwt = require("jsonwebtoken");
 const Post = require("../models/Post");
 const User = require("../models/User");
 const Like = require("../models/Like");
 const auth = require("../middleware/auth");
 
 const router = express.Router();
+
+// Anyone can view posts, so a missing or invalid token just means "not logged in"
+const getViewerId = (req) => {
+  const token = (req.header("Authorization") || "").replace("Bearer ", "");
+
+  try {
+    return jwt.verify(token, process.env.JWT_SECRET).userId;
+  } catch {
+    return null;
+  }
+};
+
+// Treat characters like ( and * as plain text in searches
+const escapeRegex = (text) => String(text).replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
 
 router.get("/", async (req, res) => {
   try {
@@ -16,14 +31,34 @@ router.get("/", async (req, res) => {
     }
 
     if (search) {
+      const pattern = escapeRegex(search);
       filter.$or = [
-        { title: { $regex: search, $options: "i" } },
-        { description: { $regex: search, $options: "i" } }
+        { title: { $regex: pattern, $options: "i" } },
+        { description: { $regex: pattern, $options: "i" } }
       ];
     }
 
-    const posts = await Post.find(filter).sort({ createdAt: -1 });
-    res.json(posts);
+    const posts = await Post.find(filter).sort({ createdAt: -1 }).lean();
+    const likes = await Like.find({
+      postId: { $in: posts.map((post) => post._id) }
+    }).lean();
+    const viewerId = getViewerId(req);
+
+    res.json(
+      posts.map((post) => {
+        const postLikes = likes.filter(
+          (like) => String(like.postId) === String(post._id)
+        );
+
+        return {
+          ...post,
+          likeCount: postLikes.length,
+          likedByUser: postLikes.some(
+            (like) => String(like.userId) === viewerId
+          )
+        };
+      })
+    );
   } catch (error) {
     console.error("Get posts error:", error.message);
     res.status(500).json({
